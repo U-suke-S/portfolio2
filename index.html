@@ -1,0 +1,1725 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="山田太郎のポートフォリオ。心理学・AI・17年の研究開発経験を活かした技術営業、商談代行、BizDev、営業支援。">
+<title>山田太郎 | Sales & Business Development Portfolio</title>
+
+<style>
+:root {
+    --bg-color: #FFFFFF;
+    --text-color: #2B3A42;
+    --heading-color: #0F4C81;
+    --primary-color: #38BDF8;
+    --accent-color: #FBBF24;
+    --card-bg-color: #E0F2FE;
+    --fv-bg-color: #F0F9FF;
+    --header-height: 72px;
+    --max-width: 1200px;
+    --radius: 20px;
+    --shadow: 0 8px 30px rgba(15, 76, 129, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN",
+        "Yu Gothic", Meiryo, sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    padding-top: var(--header-height);
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+picture {
+    display: block;
+    width: 100%;
+}
+
+section {
+    scroll-margin-top: 8px;
+}
+
+.container {
+    width: min(100% - 64px, var(--max-width));
+    margin-inline: auto;
+}
+
+.section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--heading-color);
+    background: var(--card-bg-color);
+    padding: 5px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    color: var(--heading-color);
+    font-size: clamp(24px, 3.2vw, 38px);
+    line-height: 1.5;
+    font-weight: 800;
+}
+
+.section-heading::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 5px;
+    border-radius: 10px;
+    background: var(--accent-color);
+    margin: 20px auto 0;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid var(--card-bg-color);
+    z-index: 1000;
+    box-shadow: 0 2px 16px rgba(15, 76, 129, 0.05);
+}
+
+.header-inner {
+    max-width: 1440px;
+    height: 100%;
+    margin: auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--heading-color);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.brand-mark {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    background: var(--primary-color);
+    border-radius: 10px;
+    transform: rotate(-8deg);
+}
+
+.brand-mark::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    bottom: -3px;
+    width: 15px;
+    height: 15px;
+    background: var(--accent-color);
+    border-radius: 5px;
+}
+
+.menu-button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    background: var(--card-bg-color);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.menu-button:hover {
+    background: var(--primary-color);
+}
+
+.menu-button span {
+    display: block;
+    width: 23px;
+    height: 2px;
+    background: var(--heading-color);
+    border-radius: 4px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-button.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-button.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-button.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.navigation {
+    position: fixed;
+    top: calc(var(--header-height) + 12px);
+    right: 24px;
+    width: min(340px, calc(100% - 48px));
+    max-height: calc(100dvh - var(--header-height) - 36px);
+    overflow-y: auto;
+    background: var(--bg-color);
+    border: 1px solid var(--card-bg-color);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 20px 60px rgba(15, 76, 129, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: all 0.25s ease;
+    z-index: 1001;
+}
+
+.navigation.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.navigation ul {
+    list-style: none;
+}
+
+.navigation a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 14px;
+    border-radius: 10px;
+    color: var(--heading-color);
+    font-weight: 700;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.navigation a:hover {
+    background: var(--card-bg-color);
+}
+
+.nav-number {
+    color: var(--heading-color);
+    background: var(--accent-color);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    background: rgba(15, 76, 129, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s;
+    z-index: 999;
+}
+
+.menu-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==============================
+   FIRST VIEW / PROFILE
+============================== */
+
+.image-section {
+    background: var(--fv-bg-color);
+    width: 100%;
+}
+
+.image-section picture {
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+.image-section img {
+    width: 100%;
+    height: auto;
+}
+
+/* ==============================
+   SERVICES
+============================== */
+
+.services {
+    background: var(--bg-color);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.service-card {
+    position: relative;
+    min-width: 0;
+    padding: 30px 26px;
+    background: var(--bg-color);
+    border: 2px solid var(--card-bg-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: var(--primary-color);
+}
+
+.service-card:nth-child(2)::before {
+    background: var(--accent-color);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(15, 76, 129, 0.12);
+}
+
+.service-number {
+    color: var(--heading-color);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    margin-bottom: 20px;
+}
+
+.service-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    background: var(--card-bg-color);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    color: var(--heading-color);
+}
+
+.service-icon svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.service-card:nth-child(2) .service-icon {
+    background: #FEF3C7;
+}
+
+.service-card h3 {
+    color: var(--heading-color);
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.content-label {
+    display: inline-block;
+    color: var(--heading-color);
+    font-size: 13px;
+    font-weight: 800;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+    margin-bottom: 8px;
+}
+
+.service-card p {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.strength-box {
+    background: var(--fv-bg-color);
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 24px;
+}
+
+.strength-box .content-label {
+    border-color: var(--accent-color);
+}
+
+/* ==============================
+   CAREER
+============================== */
+
+.career {
+    background: var(--bg-color);
+}
+
+.career-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+    background: var(--heading-color);
+    color: #FFFFFF;
+    padding: 38px 44px;
+    border-radius: var(--radius);
+    margin-bottom: 48px;
+    overflow: hidden;
+}
+
+.career-banner::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -100px;
+    width: 260px;
+    height: 260px;
+    border: 35px solid rgba(56, 189, 248, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.career-years {
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+    padding-right: 36px;
+}
+
+.career-years strong {
+    display: block;
+    color: var(--accent-color);
+    font-size: 78px;
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.career-years span {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.career-banner h3 {
+    position: relative;
+    font-size: 25px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+    z-index: 1;
+}
+
+.role-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.role-tags span {
+    display: inline-block;
+    padding: 6px 13px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 42px;
+    display: grid;
+    gap: 26px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 25px;
+    bottom: 25px;
+    left: 13px;
+    width: 3px;
+    background: var(--card-bg-color);
+}
+
+.timeline-card {
+    position: relative;
+    padding: 28px 32px;
+    border: 1px solid var(--card-bg-color);
+    background: var(--bg-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 29px;
+    width: 17px;
+    height: 17px;
+    background: var(--primary-color);
+    border: 4px solid var(--bg-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.timeline-card:nth-child(2)::before {
+    background: var(--accent-color);
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+.timeline-index {
+    color: var(--heading-color);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+}
+
+.timeline-card h3 {
+    color: var(--heading-color);
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.achievement-list {
+    list-style: none;
+}
+
+.achievement-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.achievement-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-color);
+    border-radius: 2px;
+    transform: rotate(45deg);
+}
+
+/* ==============================
+   TOOLS
+============================== */
+
+.tools {
+    background: var(--fv-bg-color);
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.tool-card {
+    background: var(--bg-color);
+    padding: 28px;
+    border: 1px solid var(--card-bg-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.tool-category {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--accent-color);
+    color: var(--heading-color);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.tool-card h3 {
+    color: var(--heading-color);
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.tool-tags span {
+    padding: 7px 12px;
+    color: var(--heading-color);
+    background: var(--card-bg-color);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    max-width: 100%;
+}
+
+.tool-usage {
+    border-top: 1px solid var(--card-bg-color);
+    padding-top: 20px;
+}
+
+.tool-usage p {
+    font-size: 15px;
+}
+
+/* ==============================
+   CONTACT
+============================== */
+
+.contact {
+    background: var(--bg-color);
+}
+
+.availability-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.availability-card {
+    background: var(--fv-bg-color);
+    border: 1px solid var(--card-bg-color);
+    border-radius: var(--radius);
+    padding: 32px;
+}
+
+.availability-label {
+    color: var(--heading-color);
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.availability-main {
+    color: var(--heading-color);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.5;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.availability-main strong {
+    font-size: 1.3em;
+}
+
+.availability-card p {
+    font-size: 15px;
+}
+
+.contact-message {
+    position: relative;
+    background: var(--heading-color);
+    color: #FFFFFF;
+    text-align: center;
+    border-radius: var(--radius);
+    padding: 56px 48px;
+    overflow: hidden;
+}
+
+.contact-message::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    left: -100px;
+    bottom: -90px;
+    border: 28px solid var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.contact-message::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    right: -60px;
+    top: -60px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.contact-message h3 {
+    position: relative;
+    color: var(--accent-color);
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    z-index: 1;
+}
+
+.contact-message p {
+    position: relative;
+    max-width: 740px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 2;
+    z-index: 1;
+}
+
+.contact-link {
+    display: inline-flex;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    margin-top: 28px;
+    background: var(--accent-color);
+    color: var(--heading-color);
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-weight: 800;
+    z-index: 1;
+    transition: transform 0.2s;
+}
+
+.contact-link:hover {
+    transform: translateY(-3px);
+}
+
+.contact-link[hidden] {
+    display: none;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+    background: var(--fv-bg-color);
+    text-align: center;
+    border-top: 1px solid var(--card-bg-color);
+    padding: 30px 20px;
+    color: var(--heading-color);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 48px;
+    height: 48px;
+    background: var(--heading-color);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 23px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    z-index: 900;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+        width: calc(100% - 48px);
+    }
+
+    .service-grid,
+    .tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-card:last-child,
+    .tool-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .section {
+        padding: 76px 0;
+    }
+}
+
+/* ==============================
+   SMARTPHONE
+============================== */
+
+@media (max-width: 767px) {
+    :root {
+        --header-height: 60px;
+        --radius: 16px;
+    }
+
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .header-inner {
+        padding: 0 18px;
+    }
+
+    .brand {
+        font-size: 16px;
+        gap: 10px;
+    }
+
+    .brand-mark {
+        width: 26px;
+        height: 26px;
+    }
+
+    .menu-button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .navigation {
+        right: 16px;
+        width: calc(100% - 32px);
+    }
+
+    .section {
+        padding: 56px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .section-label {
+        font-size: 10px;
+        padding: 5px 14px;
+    }
+
+    .service-grid,
+    .tool-grid,
+    .availability-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .service-card,
+    .tool-card {
+        padding: 24px 20px;
+    }
+
+    .service-card h3,
+    .tool-card h3 {
+        font-size: 20px;
+    }
+
+    .service-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 15px;
+        margin-bottom: 18px;
+    }
+
+    .service-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .strength-box {
+        padding: 16px;
+    }
+
+    .career-banner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 28px 22px;
+        margin-bottom: 32px;
+    }
+
+    .career-years {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.25);
+        padding: 0 0 22px;
+    }
+
+    .career-years strong {
+        font-size: 64px;
+    }
+
+    .career-banner h3 {
+        font-size: 21px;
+        text-align: center;
+    }
+
+    .role-tags {
+        justify-content: center;
+    }
+
+    .timeline {
+        padding-left: 25px;
+        gap: 20px;
+    }
+
+    .timeline::before {
+        left: 5px;
+    }
+
+    .timeline-card {
+        padding: 22px 18px;
+    }
+
+    .timeline-card::before {
+        width: 12px;
+        height: 12px;
+        border-width: 3px;
+        left: -25px;
+        top: 26px;
+    }
+
+    .timeline-card h3 {
+        font-size: 18px;
+    }
+
+    .availability-card {
+        padding: 24px;
+    }
+
+    .contact-message {
+        padding: 38px 22px;
+    }
+
+    .contact-message p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    .back-to-top {
+        right: 14px;
+        bottom: 14px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+
+<!-- ==========================================
+     画像URL・お問い合わせ先の設定
+     下記のURLを実際のものに変更してください。
+=========================================== -->
+<script>
+const SITE_CONFIG = {
+    fvPC: "ここにFVのPC用画像URLを貼り付け",
+    fvSP: "ここにFVのスマホ用画像URLを貼り付け",
+    profilePC: "ここにプロフィールのPC用画像URLを貼り付け",
+    profileSP: "ここにプロフィールのスマホ用画像URLを貼り付け",
+
+    // お問い合わせ先がある場合のみ設定
+    // メールの場合：mailto:メールアドレス
+    // LINEや問い合わせフォームの場合：そのURL
+    contactURL: ""
+};
+</script>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
+
+        <a href="#home" class="brand" aria-label="ページトップ">
+            <span class="brand-mark" aria-hidden="true"></span>
+            PORTFOLIO
+        </a>
+
+        <button
+            type="button"
+            class="menu-button"
+            id="menuButton"
+            aria-label="メニューを開く"
+            aria-expanded="false"
+            aria-controls="navigation"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<nav class="navigation" id="navigation" aria-label="ページ内メニュー">
+    <ul>
+        <li>
+            <a href="#home">
+                <span class="nav-number">00</span>
+                トップ
+            </a>
+        </li>
+        <li>
+            <a href="#services">
+                <span class="nav-number">01</span>
+                担当業務・サービス内容
+            </a>
+        </li>
+        <li>
+            <a href="#profile">
+                <span class="nav-number">02</span>
+                自己紹介
+            </a>
+        </li>
+        <li>
+            <a href="#career">
+                <span class="nav-number">03</span>
+                経歴・主要実績
+            </a>
+        </li>
+        <li>
+            <a href="#tools">
+                <span class="nav-number">04</span>
+                対応可能ツール・スキル
+            </a>
+        </li>
+        <li>
+            <a href="#contact">
+                <span class="nav-number">05</span>
+                稼働条件・お問い合わせ
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<main>
+
+<!-- ==========================================
+     SECTION 1 : FIRST VIEW
+=========================================== -->
+
+<section id="home" class="image-section" aria-label="ファーストビュー">
+    <picture>
+        <source
+            id="fvSource"
+            media="(max-width: 767px)"
+        >
+        <img
+            id="fvImage"
+            alt="心理学×AI・営業プロ 山田太郎 - 技術知見と人間味で顧客の信頼を獲得し成約"
+            fetchpriority="high"
+        >
+    </picture>
+</section>
+
+<!-- ==========================================
+     SECTION 2 : SERVICES
+=========================================== -->
+
+<section id="services" class="section services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">SERVICES</span>
+            <h2>担当業務・サービス内容</h2>
+        </div>
+
+        <div class="service-grid">
+
+            <!-- SERVICE 01 -->
+            <article class="service-card">
+
+                <div class="service-number">SERVICE 01</div>
+
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <rect x="5" y="14" width="38" height="27" rx="4"/>
+                        <path d="M17 14V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5"/>
+                        <path d="M5 25h38M20 25v5h8v-5"/>
+                    </svg>
+                </div>
+
+                <h3>高難度商談代行・BizDev（技術商材・SaaS対応）</h3>
+
+                <div class="content-label">概要</div>
+
+                <p>
+                    17年の研究開発・技術知見を活かし、専門性の高い技術商材や難解なSaaS製品の商談代行・クロージングを担当します。
+                </p>
+
+                <div class="strength-box">
+                    <div class="content-label">強み</div>
+                    <p>
+                        顧客の現場課題や技術的背景を深く理解し、的確な解像度で価値を伝達。難易度の高い商談や高単価案件において、成約まで伴走します。
+                    </p>
+                </div>
+
+            </article>
+
+            <!-- SERVICE 02 -->
+            <article class="service-card">
+
+                <div class="service-number">SERVICE 02</div>
+
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M7 9h25a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H19L9 41v-8H7a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z"/>
+                        <path d="M12 18h15M12 24h10"/>
+                        <path d="M39 2v10M34 7h10"/>
+                    </svg>
+                </div>
+
+                <h3>AI準備×心理学ヒアリング型 営業支援</h3>
+
+                <div class="content-label">概要</div>
+
+                <p>
+                    AIツールを活用した事前リサーチと、心理学に基づくヒアリングで顧客の真のニーズを引き出します。
+                </p>
+
+                <div class="strength-box">
+                    <div class="content-label">強み</div>
+                    <p>
+                        AIでの競合・業界分析により、限られた時間で密度の高い商談準備を完了。丁寧なコミュニケーションで顧客の心理的ハードルを下げ、深い信頼関係を構築します。
+                    </p>
+                </div>
+
+            </article>
+
+            <!-- SERVICE 03 -->
+            <article class="service-card">
+
+                <div class="service-number">SERVICE 03</div>
+
+                <div class="service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M6 5v37h37"/>
+                        <rect x="12" y="28" width="6" height="9" rx="1"/>
+                        <rect x="23" y="21" width="6" height="16" rx="1"/>
+                        <rect x="34" y="12" width="6" height="25" rx="1"/>
+                        <path d="M11 20L23 11l8 2L42 3M33 3h9v9"/>
+                    </svg>
+                </div>
+
+                <h3>技術営業コンサルティング・提案戦略立案</h3>
+
+                <div class="content-label">概要</div>
+
+                <p>
+                    単なる売込ではなく、顧客の技術課題に寄り添った提案シナリオや営業戦略の立案を支援します。
+                </p>
+
+                <div class="strength-box">
+                    <div class="content-label">強み</div>
+                    <p>
+                        技術現場の泥臭い課題感と経営視点の双方を踏まえた実現可能な提案。商談プロセスの可視化とAI活用による営業活動の効率化提案を行います。
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     SECTION 3 : PROFILE
+=========================================== -->
+
+<section id="profile" class="image-section" aria-label="自己紹介">
+    <picture>
+        <source
+            id="profileSource"
+            media="(max-width: 767px)"
+        >
+        <img
+            id="profileImage"
+            alt="山田太郎 プロフィール"
+            loading="lazy"
+            decoding="async"
+        >
+    </picture>
+</section>
+
+<!-- ==========================================
+     SECTION 4 : CAREER
+=========================================== -->
+
+<section id="career" class="section career">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">CAREER & ACHIEVEMENTS</span>
+            <h2>経歴・主要実績</h2>
+        </div>
+
+        <div class="career-banner">
+
+            <div class="career-years">
+                <strong>17</strong>
+                <span>YEARS / 17年勤務</span>
+            </div>
+
+            <div>
+                <h3>大手化学メーカー 研究職</h3>
+
+                <div class="role-tags">
+                    <span>チームリーダー</span>
+                    <span>開発プロジェクト進行管理</span>
+                    <span>技術営業支援</span>
+                    <span>メンバー育成</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="timeline">
+
+            <article class="timeline-card">
+
+                <div class="timeline-index">ACHIEVEMENT 01</div>
+
+                <h3>高難度プレゼン・技術交渉（技術営業支援）</h3>
+
+                <ul class="achievement-list">
+                    <li>
+                        技術営業へ同席し、顧客およびメーカー向けのプレゼンテーション・技術交渉を担当。
+                    </li>
+                    <li>
+                        難解な技術仕様や現場のボトルネックを分かりやすく解説し、成約率の向上に貢献。
+                    </li>
+                </ul>
+
+            </article>
+
+            <article class="timeline-card">
+
+                <div class="timeline-index">ACHIEVEMENT 02</div>
+
+                <h3>研究開発・緊急プロジェクトの統率（PM/進行管理）</h3>
+
+                <ul class="achievement-list">
+                    <li>
+                        研究開発プロジェクトの立案からスケジュール策定・進捗管理までを一気通貫で推進。
+                    </li>
+                    <li>
+                        緊急・重要度の高いプロジェクトの進行役を担当し、現場トラブルシューティングや設備導入・業務改善を完遂。
+                    </li>
+                </ul>
+
+            </article>
+
+            <article class="timeline-card">
+
+                <div class="timeline-index">ACHIEVEMENT 03</div>
+
+                <h3>現場課題分析・チームビルディング</h3>
+
+                <ul class="achievement-list">
+                    <li>
+                        17年の現場知見を活かした構造的課題の抽出と、AIツールを活用した業務フロー構築・効率化。
+                    </li>
+                    <li>
+                        新人・後輩の教育育成や全体のまとめ役として、チーム全体のパフォーマンスを向上。
+                    </li>
+                </ul>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     SECTION 5 : TOOLS
+=========================================== -->
+
+<section id="tools" class="section tools">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">TOOLS & SKILLS</span>
+            <h2>対応可能ツール・スキル</h2>
+        </div>
+
+        <div class="tool-grid">
+
+            <article class="tool-card">
+
+                <span class="tool-category">AI & AUTOMATION</span>
+
+                <h3>AI・業務自動化ツール</h3>
+
+                <div class="tool-tags">
+                    <span>ChatGPT</span>
+                    <span>Claude</span>
+                    <span>Perplexity</span>
+                    <span>Gemini</span>
+                    <span>Office AI自動化</span>
+                    <span>Make</span>
+                    <span>Zapier</span>
+                </div>
+
+                <div class="tool-usage">
+                    <div class="content-label">用途</div>
+                    <p>
+                        商談前の業界・競合リサーチ、提案書骨子の作成、プロンプト設計、データシート自動生成等
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="tool-card">
+
+                <span class="tool-category">SALES & CRM</span>
+
+                <h3>営業・コミュニケーション・CRM</h3>
+
+                <div class="tool-tags">
+                    <span>Zoom</span>
+                    <span>Google Meet</span>
+                    <span>Microsoft Teams</span>
+                    <span>Slack</span>
+                    <span>Salesforce</span>
+                    <span>HubSpot</span>
+                </div>
+
+                <div class="tool-usage">
+                    <div class="content-label">用途</div>
+                    <p>
+                        オンライン商談実施、チーム内の迅速な連絡、顧客情報および商談パイプライン管理
+                    </p>
+                </div>
+
+            </article>
+
+            <article class="tool-card">
+
+                <span class="tool-category">DOCUMENT & WEB</span>
+
+                <h3>ドキュメント作成・Web</h3>
+
+                <div class="tool-tags">
+                    <span>Microsoft Office (PowerPoint, Excel, Word)</span>
+                    <span>Google Workspace</span>
+                    <span>WordPress</span>
+                </div>
+
+                <div class="tool-usage">
+                    <div class="content-label">用途</div>
+                    <p>
+                        高成約率なプレゼン資料作成、AIを組み込んだ集計・分析シート作成、Webコンテンツ構築
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     SECTION 6 : CONTACT
+=========================================== -->
+
+<section id="contact" class="section contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">AVAILABILITY & CONTACT</span>
+            <h2>稼働条件・お問い合わせ</h2>
+        </div>
+
+        <div class="availability-grid">
+
+            <div class="availability-card">
+
+                <div class="availability-label">稼働時間</div>
+
+                <div class="availability-main">
+                    週 <strong>10〜15</strong> 時間
+                </div>
+
+                <p>
+                    平日および日曜日 20:00〜22:00
+                </p>
+                <p>
+                    同時間帯でのオンライン通話対応可能
+                </p>
+
+            </div>
+
+            <div class="availability-card">
+
+                <div class="availability-label">稼働形態</div>
+
+                <div class="availability-main">
+                    完全在宅・リモート対応
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="contact-message">
+
+            <h3>お気軽にご相談ください。</h3>
+
+            <p>
+                高難度商談代行、技術商材・SaaSの営業支援、BizDev・提案戦略立案に関するご相談をお受けしています。お気軽にお問い合わせください。
+            </p>
+
+            <a
+                id="contactLink"
+                class="contact-link"
+                hidden
+            >
+                お問い合わせ
+            </a>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <p>&copy; <span id="currentYear"></span> Taro Yamada. All Rights Reserved.</p>
+</footer>
+
+<button
+    type="button"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="ページの先頭に戻る"
+>
+    ↑
+</button>
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script>
+"use strict";
+
+/* 画像URLの設定 */
+
+function isImageURL(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" ||
+               url.protocol === "http:";
+    } catch {
+        return false;
+    }
+}
+
+function setupPicture(sourceId, imageId, pcURL, spURL) {
+    const source = document.getElementById(sourceId);
+    const image = document.getElementById(imageId);
+
+    const validPC = isImageURL(pcURL);
+    const validSP = isImageURL(spURL);
+
+    if (validSP) {
+        source.setAttribute("srcset", spURL);
+    } else if (validPC) {
+        source.setAttribute("srcset", pcURL);
+    }
+
+    if (validPC) {
+        image.setAttribute("src", pcURL);
+    } else if (validSP) {
+        image.setAttribute("src", spURL);
+    }
+
+    image.addEventListener("error", function () {
+        if (image.dataset.fallbackUsed === "true") {
+            return;
+        }
+
+        image.dataset.fallbackUsed = "true";
+
+        const failedURL = image.currentSrc;
+        const candidates = [pcURL, spURL];
+
+        const fallbackURL = candidates.find(function (url) {
+            return isImageURL(url) && url !== failedURL;
+        });
+
+        if (fallbackURL) {
+            source.removeAttribute("srcset");
+            image.src = fallbackURL;
+        }
+    });
+}
+
+setupPicture(
+    "fvSource",
+    "fvImage",
+    SITE_CONFIG.fvPC,
+    SITE_CONFIG.fvSP
+);
+
+setupPicture(
+    "profileSource",
+    "profileImage",
+    SITE_CONFIG.profilePC,
+    SITE_CONFIG.profileSP
+);
+
+/* お問い合わせリンクの設定 */
+
+const contactLink = document.getElementById("contactLink");
+
+if (SITE_CONFIG.contactURL.trim() !== "") {
+    try {
+        const contactURL = new URL(SITE_CONFIG.contactURL);
+
+        if (["https:", "http:", "mailto:"].includes(contactURL.protocol)) {
+            contactLink.href = contactURL.href;
+            contactLink.hidden = false;
+        }
+    } catch {
+        console.warn("お問い合わせ先URLを確認してください。");
+    }
+}
+
+/* ハンバーガーメニュー */
+
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
+const menuOverlay = document.getElementById("menuOverlay");
+
+let menuIsOpen = false;
+
+function openMenu() {
+    menuIsOpen = true;
+
+    menuButton.classList.add("active");
+    navigation.classList.add("open");
+    menuOverlay.classList.add("open");
+    document.body.classList.add("menu-open");
+
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "メニューを閉じる");
+}
+
+function closeMenu(restoreFocus = false) {
+    menuIsOpen = false;
+
+    menuButton.classList.remove("active");
+    navigation.classList.remove("open");
+    menuOverlay.classList.remove("open");
+    document.body.classList.remove("menu-open");
+
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "メニューを開く");
+
+    if (restoreFocus) {
+        menuButton.focus();
+    }
+}
+
+menuButton.addEventListener("click", function () {
+    if (menuIsOpen) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+});
+
+menuOverlay.addEventListener("click", function () {
+    closeMenu(true);
+});
+
+navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+        closeMenu();
+    });
+});
+
+document.querySelector(".brand").addEventListener("click", function () {
+    closeMenu();
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && menuIsOpen) {
+        closeMenu(true);
+    }
+
+    if (event.key === "Tab" && menuIsOpen) {
+        const focusable = [
+            menuButton,
+            ...navigation.querySelectorAll("a")
+        ];
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+});
+
+/* トップへ戻るボタン */
+
+const backToTop = document.getElementById("backToTop");
+
+function updateBackToTop() {
+    backToTop.classList.toggle(
+        "visible",
+        window.scrollY > 500
+    );
+}
+
+window.addEventListener(
+    "scroll",
+    updateBackToTop,
+    { passive: true }
+);
+
+backToTop.addEventListener("click", function () {
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth"
+    });
+});
+
+updateBackToTop();
+
+/* コピーライトの年を自動更新 */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
